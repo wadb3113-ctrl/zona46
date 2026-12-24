@@ -3,229 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZONA-46 — сервер DayZ</title>
+<title>ZONA-46 | DayZ сервер ZONA-46 — официальный сайт</title>
 <style>
   :root{
-    --bg:#0d0f11; --bg2:#14181b; --panel:#1a1f23; --line:#2a3138;
-    --text:#e8e6e1; --muted:#9aa3a9; --accent:#d84b1e; --accent2:#e8622a; --green:#7cb342;
+    --bg:#0d0f0c; --bg2:#141812; --panel:#1a2018; --line:#2b3326;
+    --txt:#d8dcd0; --mut:#8a9284; --acc:#c9a227; --acc2:#7a8c5a; --red:#b0432e;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  a{color:var(--accent2);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  header{position:sticky;top:0;background:rgba(13,15,17,.94);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(6px)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .logo{font-weight:700;font-size:22px;letter-spacing:2px}
-  .logo span{color:var(--accent)}
-  nav ul{display:flex;gap:22px;list-style:none}
-  nav a{color:var(--muted);font-size:15px}
-  nav a:hover{color:var(--text)}
-  @media(max-width:700px){nav ul{gap:12px}}
-
-  .hero{padding:110px 0 90px;background:linear-gradient(180deg,#0d0f11 0%,#14181b 100%);position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:
-    radial-gradient(600px 300px at 80% 20%,rgba(216,75,30,.14),transparent),
-    radial-gradient(500px 300px at 10% 90%,rgba(216,75,30,.08),transparent)}
-  .hero .wrap{position:relative}
-  .kicker{color:var(--accent2);text-transform:uppercase;letter-spacing:3px;font-size:13px}
-  h1{font-size:52px;line-height:1.1;margin:14px 0 18px;letter-spacing:1px}
-  h1 span{color:var(--accent)}
-  .lead{color:var(--muted);max-width:620px;font-size:19px;margin-bottom:34px}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 30px;border-radius:4px;font-weight:700;letter-spacing:.5px;transition:background .2s,transform .2s}
-  .btn:hover{background:var(--accent2);transform:translateY(-2px);text-decoration:none}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--accent2);color:var(--accent2)}
-  .btns{display:flex;gap:14px;flex-wrap:wrap}
-
-  section{padding:70px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:32px;margin-bottom:10px;letter-spacing:1px}
-  h2 em{color:var(--accent);font-style:normal}
-  .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .card h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .card p{color:var(--muted);font-size:15px}
-  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(216,75,30,.15);color:var(--accent2);border:1px solid var(--accent);font-size:12px;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}
-  .badge.soon{border-color:var(--green);color:var(--green);background:rgba(124,179,66,.12)}
-  .ico{width:22px;height:22px;flex:none}
-  .ico svg{width:100%;height:100%;fill:none;stroke:var(--accent2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-  .ipbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
-  .ipcode{font-family:Consolas,monospace;font-size:20px;color:var(--accent2);background:#0d0f11;border:1px dashed var(--line);padding:12px 20px;border-radius:4px}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
-  .step b{color:var(--accent2)}
-  .step p{color:var(--muted);font-size:15px;margin-top:6px}
-
-  .rules{counter-reset:r;list-style:none;max-width:760px}
-  .rules li{counter-increment:r;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 22px 18px 64px;margin-bottom:12px;position:relative;color:var(--muted);font-size:15px}
-  .rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:20px;top:18px;color:var(--accent);font-weight:700;font-size:18px}
-  .rules li b{color:var(--text)}
-
-  .donate{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px;text-align:center}
-  .donate .btn{margin-top:18px}
-
-  .discord-cta{background:linear-gradient(135deg,rgba(88,101,242,.15),rgba(216,75,30,.12));border:1px solid var(--line);border-radius:8px;padding:50px 30px;text-align:center}
-  .discord-cta .btn{background:#5865F2}
-  .discord-cta .btn:hover{background:#6b76f3}
-
-  footer{padding:34px 0;color:var(--muted);font-size:14px;text-align:center}
-  footer a{color:var(--muted);border-bottom:1px dotted var(--muted)}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.show{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  body{background:var(--bg);color:var(--txt);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6}
+  a{color:var(--acc)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(13,15,12,.94);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;gap:24px;padding:14px 0;flex-wrap:wrap}
+  .logo{font-weight:bold;font-size:22px;letter-spacing:2px;color:var(--acc);text-decoration:none}
+  .logo span{color:var(--txt)}
+  .nav nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+  .nav nav a{color:var(--mut);text-decoration:none;font-size:15px;transition:color .2s}
+  .nav nav a:hover{color:var(--acc)}
+  .hero{padding:90px 0 70px;text-align:center;background:linear-gradient(180deg,#101408 0%,var(--bg) 100%)}
+  .hero h1{font-size:44px;letter-spacing:3px;color:var(--acc);margin-bottom:14px}
+  .hero p{max-width:640px;margin:0 auto 30px;color:var(--mut);font-size:19px}
+  .btn{display:inline-block;background:var(--acc);color:#14120a;font-weight:bold;text-decoration:none;
+       padding:14px 34px;border-radius:4px;font-size:17px;transition:filter .2s,transform .2s;border:none;cursor:pointer}
+  .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+  .btn.ghost:hover{background:rgba(201,162,39,.1)}
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;color:var(--txt);margin-bottom:10px;letter-spacing:1px}
+  .sub{color:var(--mut);margin-bottom:34px;max-width:720px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--acc);transform:translateY(-3px)}
+  .card h3{color:var(--acc);font-size:19px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:15px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:1px;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+  .tag.dev{background:rgba(176,67,46,.18);color:#e0705a;border:1px solid rgba(176,67,46,.5)}
+  .tag.soon{background:rgba(138,146,132,.15);color:var(--mut);border:1px solid var(--line)}
+  .icon{display:block;margin-bottom:14px}
+  .ipbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px;
+         display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+  .ipcode{font-family:"Courier New",monospace;font-size:20px;color:var(--acc);background:#0a0c08;
+          border:1px dashed var(--line);padding:12px 22px;border-radius:4px;letter-spacing:1px}
+  .rules{counter-reset:r;max-width:760px}
+  .rule{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .rule::before{counter-increment:r;content:counter(r,decimal-leading-zero);color:var(--acc);
+                font-weight:bold;font-size:20px;min-width:44px}
+  .rule p{color:var(--mut);font-size:16px}
+  .rule b{color:var(--txt)}
+  .disc{background:linear-gradient(135deg,#1a2430 0%,#141812 100%)}
+  .disc .inner{text-align:center;max-width:640px;margin:0 auto}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media (max-width:640px){.hero h1{font-size:32px}.hero{padding:60px 0 50px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <div class="logo">ZONA<span>-46</span></div>
+    <a class="logo" href="#">ZONA<span>-46</span></a>
     <nav>
-      <ul>
-        <li><a href="#about">О сервере</a></li>
-        <li><a href="#join">Подключение</a></li>
-        <li><a href="#rules">Правила</a></li>
-        <li><a href="#support">Поддержка</a></li>
-        <li><a href="#discord">Discord</a></li>
-      </ul>
+      <a href="#about">О сервере</a>
+      <a href="#map">Карта</a>
+      <a href="#connect">Подключение</a>
+      <a href="#rules">Правила</a>
+      <a href="#donate">Поддержка</a>
+      <a href="#discord">Discord</a>
     </nav>
   </div>
 </header>
 
-<div class="hero">
+<section class="hero">
   <div class="wrap">
-    <div class="kicker">DayZ · Выживание · Черноземье</div>
-    <h1>ZONA-<span>46</span></h1>
-    <p class="lead">Суровый сервер DayZ с кастомной картой, ручным рельефом и своей атмосферой. Никаких гриндов ради доната — только выживание, рейды и свобода Черно.</p>
-    <div class="btns">
-      <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Вступить в Discord</a>
-      <a class="btn ghost" href="#join">Как подключиться</a>
-    </div>
+    <h1>ZONA-46</h1>
+    <p>Хардкорный сервер DayZ с собственной картой, авторским контентом и живым сообществом. Выживай как умеешь.</p>
+    <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Вступить в Discord</a>
+    <a class="btn ghost" href="#connect" style="margin-left:12px">Как подключиться</a>
   </div>
-</div>
+</section>
 
 <section id="about">
   <div class="wrap">
-    <h2>О <em>сервере</em></h2>
-    <p class="sub">Что тебя ждёт на ZONA-46 — от рельефа, собранного вручную, до продуманной экономики выживания.</p>
-    <div class="grid">
+    <h2>О сервере</h2>
+    <p class="sub">ZONA-46 — это не очередная сборка модов из мастерской. Здесь контент делается вручную: рельеф, локации, торговля и правила настраиваются под атмосферу выживания.</p>
+    <div class="cards">
       <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Кастомная карта <span class="badge">В разработке</span></h3>
-        <p>Рельеф ZONA-46, собранный вручную: свои локации и маршруты, которых не найти в официальной Черноземье. Каждая деревня и дорога продуманы под выживание и стычки.</p>
+        <svg class="icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.6"><path d="M3 6l9-3 9 3-9 3-9-3z"/><path d="M3 6v9l9 3 9-3V6"/><path d="M12 9v9"/></svg>
+        <h3>Кастомная карта</h3>
+        <span class="tag dev">В разработке</span>
+        <p>Рельеф ZONA-46, собранный вручную: свои локации и маршруты, которых не найти в официальной Черноземье.</p>
       </div>
       <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Честный PvP</h3>
-        <p>Баланс без сверхоружия и золотых пушек. Победа решается тактикой и укрытиями, а не толщиной кошелька.</p>
+        <svg class="icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <h3>Авторские моды</h3>
+        <p>Собственный подбор модов: торговля через TraderPlus, кастомное меню и загрузочные экраны проекта.</p>
       </div>
       <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>Живая база</h3>
-        <p>Строительство, крафт и торговля у NPC. Лут стоит искать и защищать — экономика реагирует на игроков.</p>
-      </div>
-      <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Активная администрация</h3>
-        <p>Жалобы и спорные ситуации разбираем быстро и по правилам, без вольных трактовок и кумовства.</p>
-      </div>
-      <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Живое комьюнити</h3>
-        <p>Discord — сердце ZONA-46: набор в отряды, события, новости и голосовые каналы для брифингов.</p>
-      </div>
-      <div class="card reveal">
-        <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>Стабильный сервер</h3>
-        <p>Регулярные рестарты, мониторинг 24/7 и быстрые фиксы. Подключайся и играй без очередей и вылетов.</p>
+        <svg class="icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <h3>Живое сообщество</h3>
+        <p>Администрация на связи в Discord, события для игроков и быстрые ответы на вопросы.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="join">
+<section id="map">
   <div class="wrap">
-    <h2>Как <em>подключиться</em></h2>
-    <p class="sub">IP появится здесь сразу после финальной сборки сервера — следи за новостями в Discord.</p>
+    <h2>Карта</h2>
+    <span class="tag dev">В разработке</span>
+    <p class="sub">Рельеф ZONA-46, собранный вручную: свои локации и маршруты, которые не найти в официальной Черноземье. Следи за новостями в Discord — карту опубликуем, как только она будет готова.</p>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <h2>Подключение</h2>
+    <p class="sub">Запусти DayZ, открой лаунчер, найди сервер ZONA-46 в поиске по названию — или подключись по IP. Ссылка на Discord ниже: там актуальный IP и помощь с модами.</p>
     <div class="ipbox reveal">
-      <div>
-        <div style="color:var(--muted);font-size:14px;letter-spacing:1px;text-transform:uppercase">Адрес сервера</div>
-        <div class="ipcode">[ IP СЕРВЕРА ]</div>
-      </div>
+      <span class="ipcode">[ IP СЕРВЕРА ]</span>
       <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Взять IP в Discord</a>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><b>Шаг 1.</b><p>Запусти DayZ через лаунчер и открой вкладку модов.</p></div>
-      <div class="step reveal"><b>Шаг 2.</b><p>Подпишись на моды сервера — список публикуется в Discord-канале подключения.</p></div>
-      <div class="step reveal"><b>Шаг 3.</b><p>Вставь IP в поиск сообщества и подключайся к ZONA-46.</p></div>
-      <div class="step reveal"><b>Шаг 4.</b><p>Забегай в Discord: там правила, объявление вайпов и помощь новичкам.</p></div>
     </div>
   </div>
 </section>
 
 <section id="rules">
   <div class="wrap">
-    <h2>Правила <em>сервера</em></h2>
-    <p class="sub">Коротко о главном. Полная версия правил — в Discord-канале «Правила».</p>
-    <ol class="rules">
-      <li><b>Уважай игроков.</b> Оскорбления, токсичность и разжигание конфликтов — блокировка.</li>
-      <li><b>Читы и багоюз запрещены.</b> Любые читы, дюпы и использование ошибок карты — бан без обсуждения.</li>
-      <li><b>Только честное PvP.</b> Стрельба по игрокам в безопасных зонах запрещена.</li>
-      <li><b>Без строителей-оккупантов.</b> Не блокируй ключевые локации и спавны базами.</li>
-      <li><b>Реклама — под запретом.</b> Сторонние проекты и реклама в чате — мут.</li>
-    </ol>
+    <h2>Правила</h2>
+    <p class="sub">Коротко о главном. Полный список — в Discord, канал с правилами.</p>
+    <div class="rules">
+      <div class="rule reveal"><p><b>Без читов и эксплойтов.</b> Любые читы, дюпы и баги сервера — бан без предупреждения.</p></div>
+      <div class="rule reveal"><p><b>Уважай других игроков.</b> Оскорбления и токсичность в чате — мут или бан.</p></div>
+      <div class="rule reveal"><p><b>Не мешай игре других.</b> Злонамеренный гринд, обман новичков и троллинг не поощряются.</p></div>
+      <div class="rule reveal"><p><b>Вопросы — администрация в Discord.</b> Спорные ситуации разбираются в тикетах.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="support">
+<section id="donate" class="disc">
   <div class="wrap">
-    <h2>Поддержка <em>проекта</em></h2>
-    <p class="sub">Сервер живёт на энтузиазме: поддержка помогает платить за хостинг и развивать карту. Магазин с авто-выдачей откроется после запуска.</p>
-    <div class="grid">
+    <h2>Поддержка проекта</h2>
+    <p class="sub">Сервер живёт на энтузиазме: хостинг, разработка модов и карты — всё за свой счёт. Поддержка помогает развивать проект.</p>
+    <div class="cards">
       <div class="card reveal">
-        <h3>Набор выжившего <span class="badge soon">Скоро</span></h3>
-        <p>Стартовый набор: еда, вода, базовые медикаменты и инструменты для первой ночи на карте.</p>
+        <span class="tag soon">Скоро</span>
+        <h3>Набор выжившего</h3>
+        <p>Стартовый набор: припасы и снаряжение для быстрого начала пути на сервере.</p>
       </div>
       <div class="card reveal">
-        <h3>Приоритет в очереди <span class="badge soon">Скоро</span></h3>
-        <p>Попадай на сервер без ожидания в час пик — волнует всех, кто играет вечером после работы.</p>
+        <span class="tag soon">Скоро</span>
+        <h3>Приоритет в очереди</h3>
+        <p>Вход на сервер вне очереди, когда наплыве игроков во время событий.</p>
       </div>
       <div class="card reveal">
-        <h3>VIP-статус <span class="badge soon">Скоро</span></h3>
-        <p>Значок в Discord, отдельный канал и голос в опросах по развитию ZONA-46.</p>
+        <span class="tag soon">Скоро</span>
+        <h3>VIP-статус</h3>
+        <p>Значок в Discord и на сервере, особые привилегии для постоянных игроков.</p>
       </div>
-    </div>
-    <div class="donate reveal" style="margin-top:26px">
-      <h3 style="font-size:20px;margin-bottom:8px">Донат-магазин готовится к запуску</h3>
-      <p style="color:var(--muted)">Авто-выдача покупок прямо в игре — без ожидания администратора. А пока поддержать проект и следить за новостями можно в Discord.</p>
-      <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Следить в Discord</a>
     </div>
   </div>
 </section>
 
 <section id="discord">
   <div class="wrap">
-    <div class="discord-cta reveal">
-      <h2>Наш <em>Discord</em></h2>
-      <p class="sub" style="margin:12px auto 0">Анонсы вайпов, набор в отряды, техподдержка и общение комьюнити ZONA-46 — всё здесь.</p>
-      <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Присоединиться к Discord</a>
+    <div class="inner">
+      <h2>Наш Discord</h2>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Новостной канал, поиск отряда, поддержка игроков и место, где команда обсуждает обновления ZONA-46.</p>
+      <a class="btn" href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">Вступить в Discord</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>ZONA-46 · Сервер DayZ · <a href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">discord.gg/fkbNyj8sY</a></p>
+    ZONA-46 — сервер DayZ · Сообщество: <a href="https://discord.gg/fkbNyj8sY" target="_blank" rel="noopener">discord.gg/fkbNyj8sY</a>
   </div>
 </footer>
 
 <script>
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
-
 </body>
 </html>
